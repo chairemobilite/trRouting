@@ -70,9 +70,8 @@ namespace TrRouting
         //TODO Station related code was removed, keeping this to highlight the capnp data is ignored
         //std::string stationUuid {capnpT.getStationUuid()};
 
-        std::unique_ptr<Point> point = std::make_unique<Point>();
-        point->latitude  = ((double)capnpT.getLatitude())  / 1000000.0;
-        point->longitude = ((double)capnpT.getLongitude()) / 1000000.0;
+        std::unique_ptr<Point> point = std::make_unique<Point>(((double)capnpT.getLatitude())  / 1000000.0,
+                                                              ((double)capnpT.getLongitude()) / 1000000.0);
 
         ts.emplace(uuidGenerator(uuid), T(uuidGenerator(uuid),
                              capnpT.getId(),
