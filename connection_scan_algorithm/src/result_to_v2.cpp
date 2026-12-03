@@ -47,7 +47,7 @@ namespace TrRouting
     stepJson["nodeName"] = step.node.name;
     stepJson["nodeCode"] = step.node.code;
     stepJson["nodeUuid"] = boost::uuids::to_string(step.node.uuid);
-    stepJson["nodeCoordinates"] = {step.node.point->longitude, step.node.point->latitude};
+    stepJson["nodeCoordinates"] = {step.node.point->getLongitude(), step.node.point->getLatitude()};
     stepJson["departureTime"] = step.departureTime;
     stepJson["waitingTime"] = step.waitingTime;
     response = stepJson;
@@ -72,7 +72,7 @@ namespace TrRouting
     stepJson["nodeName"] = step.node.name;
     stepJson["nodeCode"] = step.node.code;
     stepJson["nodeUuid"] = boost::uuids::to_string(step.node.uuid);
-    stepJson["nodeCoordinates"] = {step.node.point->longitude, step.node.point->latitude};
+    stepJson["nodeCoordinates"] = {step.node.point->getLongitude(), step.node.point->getLatitude()};
     stepJson["arrivalTime"] = step.arrivalTime;
     stepJson["inVehicleTime"] = step.inVehicleTime;
     stepJson["inVehicleDistance"] = step.inVehicleDistanceMeters;
@@ -96,7 +96,7 @@ namespace TrRouting
 
   std::array<double, 2> pointToRouteJson(const Point& point)
   {
-    return { point.longitude, point.latitude };
+    return { point.getLongitude(), point.getLatitude() };
   }
 
   nlohmann::json parametersToRouteQueryResponse(RouteParameters& params)

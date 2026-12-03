@@ -24,10 +24,10 @@ TEST_F(ResultToV2SummaryFixtureTest, TestNoRoutingFoundResultV2Summary)
     TrRouting::Point* destination = testParameters.get()->getDestination();
 
     ASSERT_EQ(STATUS_SUCCESS, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(origin->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(origin->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(destination->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(destination->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(origin->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(origin->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(destination->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(destination->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(testParameters.get()->getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
     ASSERT_EQ(0u, jsonResponse["result"]["nbRoutes"]);
@@ -68,10 +68,10 @@ void ResultToV2SummaryFixtureTest::assertResultConversion(nlohmann::json jsonRes
 
     // Validate main results
     ASSERT_EQ(STATUS_SUCCESS, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(origin->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(origin->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(destination->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(destination->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(origin->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(origin->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(destination->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(destination->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(params.getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
     ASSERT_EQ(count, jsonResponse["result"]["nbRoutes"]);

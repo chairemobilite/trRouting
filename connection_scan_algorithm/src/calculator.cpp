@@ -12,7 +12,7 @@
 namespace TrRouting
 {
   AccessibilityParameters routeToAccessibilityParameters(RouteParameters &parameters) {
-    return AccessibilityParameters(parameters.isForwardCalculation() ? std::make_unique<Point>(parameters.getOrigin()->latitude, parameters.getOrigin()->longitude) : std::make_unique<Point>(parameters.getDestination()->latitude, parameters.getDestination()->longitude),
+    return AccessibilityParameters(parameters.isForwardCalculation() ? std::make_unique<Point>(parameters.getOrigin()->getLatitude(), parameters.getOrigin()->getLongitude()) : std::make_unique<Point>(parameters.getDestination()->getLatitude(), parameters.getDestination()->getLongitude()),
       parameters.getScenario(),
       parameters.getTimeOfTrip(),
       parameters.getMinWaitingTimeSeconds(),

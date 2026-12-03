@@ -71,7 +71,7 @@ namespace TrRouting
     std::vector<NodeTimeDistance> reverseTransferableNodes; //TODO Add comment on what this is
 
     const std::string toString() {
-      return "Node " + boost::uuids::to_string(uuid) + " (id " + std::to_string(id) + ")\n  code " + code + "\n  name " + name + "\n  latitude " + std::to_string(point.get()->latitude)  + "\n  longitude " + std::to_string(point.get()->longitude);
+      return "Node " + boost::uuids::to_string(uuid) + " (id " + std::to_string(id) + ")\n  code " + code + "\n  name " + name + "\n  latitude " + std::to_string(point.get()->getLatitude())  + "\n  longitude " + std::to_string(point.get()->getLongitude());
     }
     // Equal operator. We only compare the local uid, since they are unique.
     inline bool operator==(const Node& other ) const { return uid == other.uid; }

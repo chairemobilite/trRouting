@@ -143,8 +143,8 @@ namespace TrRouting
       parameters.getMaxInnerTimeOfTripBufferSeconds(),
       parameters.isForwardCalculation()
     );
-    RouteParameters alternativeParameters = RouteParameters(std::make_unique<Point>(origin->latitude, origin->longitude),
-      std::make_unique<Point>(dest->latitude, dest->longitude),
+    RouteParameters alternativeParameters = RouteParameters(std::make_unique<Point>(origin->getLatitude(), origin->getLongitude()),
+      std::make_unique<Point>(dest->getLatitude(), dest->getLongitude()),
       parameters.isWithAlternatives(),
       commonAlternativeParameters
     );

@@ -134,10 +134,10 @@ TEST_F(RouteParametersFixtureTests, DefaultParameters)
     parametersWithValues.push_back(std::make_pair("time_of_trip", "10800"));
 
     TrRouting::RouteParameters queryParams = TrRouting::RouteParameters::createRouteODParameter(parametersWithValues, scenarios);
-    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->latitude, 45.5544);
-    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->longitude, -73.5);
-    EXPECT_DOUBLE_EQ(queryParams.getDestination()->latitude, 45.55239801892435);
-    EXPECT_DOUBLE_EQ(queryParams.getDestination()->longitude, -73.57786713522127);
+    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->getLatitude(), 45.5544);
+    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->getLongitude(), -73.5);
+    EXPECT_DOUBLE_EQ(queryParams.getDestination()->getLatitude(), 45.55239801892435);
+    EXPECT_DOUBLE_EQ(queryParams.getDestination()->getLongitude(), -73.57786713522127);
     EXPECT_EQ(queryParams.isWithAlternatives(), false);
     EXPECT_EQ(queryParams.isForwardCalculation(), true);
 
@@ -172,10 +172,10 @@ TEST_F(RouteParametersFixtureTests, SetAllParameters)
     parametersWithValues.push_back(std::make_pair("max_inner_time_of_trip_buffer", std::to_string(maxFirst)));
 
     TrRouting::RouteParameters queryParams = TrRouting::RouteParameters::createRouteODParameter(parametersWithValues, scenarios);
-    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->latitude, 45.5544);
-    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->longitude, -73.5);
-    EXPECT_DOUBLE_EQ(queryParams.getDestination()->latitude, 45.55239801892435);
-    EXPECT_DOUBLE_EQ(queryParams.getDestination()->longitude, -73.57786713522127);
+    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->getLatitude(), 45.5544);
+    EXPECT_DOUBLE_EQ(queryParams.getOrigin()->getLongitude(), -73.5);
+    EXPECT_DOUBLE_EQ(queryParams.getDestination()->getLatitude(), 45.55239801892435);
+    EXPECT_DOUBLE_EQ(queryParams.getDestination()->getLongitude(), -73.57786713522127);
     EXPECT_EQ(queryParams.isWithAlternatives(), true);
     EXPECT_EQ(queryParams.isForwardCalculation(), false);
 

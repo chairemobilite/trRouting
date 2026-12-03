@@ -88,8 +88,8 @@ namespace TrRouting {
     std::stringstream ss;
     // Create a unique key based on the function parameters
     ss << "footpaths:" 
-       << std::fixed << std::setprecision(6) << point.latitude << ":"  // Using actual field names
-       << std::fixed << std::setprecision(6) << point.longitude << ":" // from Point class
+       << std::fixed << std::setprecision(6) << point.getLatitude() << ":"  // Using actual field names
+       << std::fixed << std::setprecision(6) << point.getLongitude() << ":" // from Point class
        << maxWalkingTravelTime << ":"
        << walkingSpeedMetersPerSecond << ":"
        << (reversed ? "1" : "0");

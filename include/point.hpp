@@ -11,8 +11,6 @@ namespace TrRouting
   
   public:
     
-    double latitude;
-    double longitude;
     /**
      * @param _latitude The latitude in WGS84 degrees, within [-90, 90]
      * @param _longitude The longitude in WGS84 degrees, within [-180, 180]
@@ -23,9 +21,15 @@ namespace TrRouting
         throw std::invalid_argument("The coordinates are out of the WGS84 range");
       }
     }
+    /** @return double The latitude in WGS84 degrees */
+    double getLatitude() const { return latitude; }
+    /** @return double The longitude in WGS84 degrees */
+    double getLongitude() const { return longitude; }
     std::string asWKT() { return "POINT(" + std::to_string(longitude) + " " + std::to_string(latitude) + ")"; }
 
   private:
+    double latitude;
+    double longitude;
     static constexpr double MAX_ABSOLUTE_LATITUDE = 90.0;
     static constexpr double MAX_ABSOLUTE_LONGITUDE = 180.0;
 

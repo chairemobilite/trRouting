@@ -24,10 +24,10 @@ TEST_F(ResultToV2FixtureTest, TestNoRoutingFoundResultDefaultReasonV2)
     TrRouting::Point* destination = testParameters.get()->getDestination();
 
     ASSERT_EQ(STATUS_NO_ROUTING_FOUND, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(origin->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(origin->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(destination->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(destination->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(origin->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(origin->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(destination->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(destination->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(testParameters.get()->getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
     ASSERT_EQ("NO_ROUTING_FOUND", jsonResponse["reason"]);
@@ -41,10 +41,10 @@ TEST_F(ResultToV2FixtureTest, TestNoRoutingFoundResultWithReasonV2)
     TrRouting::Point* destination = testParameters.get()->getDestination();
 
     ASSERT_EQ(STATUS_NO_ROUTING_FOUND, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(origin->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(origin->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(destination->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(destination->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(origin->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(origin->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(destination->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(destination->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(testParameters.get()->getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
     ASSERT_EQ("NO_ACCESS_AT_ORIGIN", jsonResponse["reason"]);
@@ -61,10 +61,10 @@ TEST_F(ResultToV2FixtureTest, TestSingleCalculationResultV2)
 
     // Validate status and query results
     ASSERT_EQ(STATUS_SUCCESS, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(params.getOrigin()->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(params.getOrigin()->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(params.getDestination()->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(params.getDestination()->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(params.getOrigin()->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(params.getOrigin()->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(params.getDestination()->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(params.getDestination()->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(params.getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
 
@@ -91,10 +91,10 @@ TEST_F(ResultToV2FixtureTest, TestAlternativesResultV2)
 
     // Validate status and query results
     ASSERT_EQ(STATUS_SUCCESS, jsonResponse["status"].get<std::string>());
-    ASSERT_EQ(params.getOrigin()->latitude, jsonResponse["query"]["origin"][1]);
-    ASSERT_EQ(params.getOrigin()->longitude, jsonResponse["query"]["origin"][0]);
-    ASSERT_EQ(params.getDestination()->latitude, jsonResponse["query"]["destination"][1]);
-    ASSERT_EQ(params.getDestination()->longitude, jsonResponse["query"]["destination"][0]);
+    ASSERT_EQ(params.getOrigin()->getLatitude(), jsonResponse["query"]["origin"][1]);
+    ASSERT_EQ(params.getOrigin()->getLongitude(), jsonResponse["query"]["origin"][0]);
+    ASSERT_EQ(params.getDestination()->getLatitude(), jsonResponse["query"]["destination"][1]);
+    ASSERT_EQ(params.getDestination()->getLongitude(), jsonResponse["query"]["destination"][0]);
     ASSERT_EQ(params.getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(0, jsonResponse["query"]["timeType"]);
 
@@ -158,8 +158,8 @@ void ResultToV2FixtureTest::assertResultConversion(nlohmann::json jsonResponse, 
     ASSERT_EQ(boardingNode->name, jsonResponse["steps"][1]["nodeName"].get<std::string>());
     ASSERT_EQ(boardingNode->code, jsonResponse["steps"][1]["nodeCode"].get<std::string>());
     ASSERT_EQ(boardingNodeUuid, jsonResponse["steps"][1]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(boardingNodePoint.longitude, jsonResponse["steps"][1]["nodeCoordinates"][0]);
-    ASSERT_EQ(boardingNodePoint.latitude, jsonResponse["steps"][1]["nodeCoordinates"][1]);
+    ASSERT_EQ(boardingNodePoint.getLongitude(), jsonResponse["steps"][1]["nodeCoordinates"][0]);
+    ASSERT_EQ(boardingNodePoint.getLatitude(), jsonResponse["steps"][1]["nodeCoordinates"][1]);
     ASSERT_EQ(boardingStep.departureTime, jsonResponse["steps"][1]["departureTime"]);
     ASSERT_EQ(boardingStep.waitingTime, jsonResponse["steps"][1]["waitingTime"]);
 
@@ -181,8 +181,8 @@ void ResultToV2FixtureTest::assertResultConversion(nlohmann::json jsonResponse, 
     ASSERT_EQ(unboardingNode->name, jsonResponse["steps"][2]["nodeName"].get<std::string>());
     ASSERT_EQ(unboardingNode->code, jsonResponse["steps"][2]["nodeCode"].get<std::string>());
     ASSERT_EQ(unboardingNodeUuid, jsonResponse["steps"][2]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(unboardingNodePoint.longitude, jsonResponse["steps"][2]["nodeCoordinates"][0]);
-    ASSERT_EQ(unboardingNodePoint.latitude, jsonResponse["steps"][2]["nodeCoordinates"][1]);
+    ASSERT_EQ(unboardingNodePoint.getLongitude(), jsonResponse["steps"][2]["nodeCoordinates"][0]);
+    ASSERT_EQ(unboardingNodePoint.getLatitude(), jsonResponse["steps"][2]["nodeCoordinates"][1]);
     ASSERT_EQ(unboardingStep.arrivalTime, jsonResponse["steps"][2]["arrivalTime"]);
     ASSERT_EQ(unboardingStep.inVehicleTime, jsonResponse["steps"][2]["inVehicleTime"]);
     ASSERT_EQ(unboardingStep.inVehicleDistanceMeters, jsonResponse["steps"][2]["inVehicleDistance"]);
