@@ -91,7 +91,7 @@ namespace TrRouting
 
   std::array<double, 2> pointToJson(const Point& point)
   {
-    return { point.longitude, point.latitude };
+    return { point.getLongitude(), point.getLatitude() };
   }
 
   nlohmann::json parametersToQueryResponse(RouteParameters& params)

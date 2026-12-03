@@ -27,7 +27,7 @@ namespace TrRouting {
 
   std::string OsrmGeoFilter::formatOsrmCoordinates(const Point &point) {
     // std::format only uses the locale with the L specifier, so the decimal separator is always a dot
-    return std::format("{:.{}f},{:.{}f}", point.longitude, OSRM_COORDINATES_PRECISION, point.latitude, OSRM_COORDINATES_PRECISION);
+    return std::format("{:.{}f},{:.{}f}", point.getLongitude(), OSRM_COORDINATES_PRECISION, point.getLatitude(), OSRM_COORDINATES_PRECISION);
   }
 
   OsrmGeoFilter::OsrmGeoFilter(const std::string &amode, const std::string &ahost, const std::string &aport) :

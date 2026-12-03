@@ -77,7 +77,7 @@ namespace TrRouting
     
     CommonParameters common = CommonParameters::createCommonParameter(parameters, scenarios);
 
-    return AccessibilityParameters(std::make_unique<TrRouting::Point>(place->latitude, place->longitude),
+    return AccessibilityParameters(std::make_unique<TrRouting::Point>(place->getLatitude(), place->getLongitude()),
       common
     );
   }

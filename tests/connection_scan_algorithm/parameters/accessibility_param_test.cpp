@@ -121,8 +121,8 @@ TEST_F(AccessibilityParametersFixtureTests, DefaultParameters)
     parametersWithValues.push_back(std::make_pair("time_of_trip", "10800"));
 
     TrRouting::AccessibilityParameters queryParams = TrRouting::AccessibilityParameters::createAccessibilityParameter(parametersWithValues, scenarios);
-    EXPECT_DOUBLE_EQ(queryParams.getPlace()->latitude, 45.5544);
-    EXPECT_DOUBLE_EQ(queryParams.getPlace()->longitude, -73.5);
+    EXPECT_DOUBLE_EQ(queryParams.getPlace()->getLatitude(), 45.5544);
+    EXPECT_DOUBLE_EQ(queryParams.getPlace()->getLongitude(), -73.5);
     EXPECT_EQ(queryParams.isForwardCalculation(), true);
 
     // Values that should be set to defaults
@@ -154,8 +154,8 @@ TEST_F(AccessibilityParametersFixtureTests, SetAllParameters)
     parametersWithValues.push_back(std::make_pair("max_inner_time_of_trip_buffer", std::to_string(maxFirst)));
 
     TrRouting::AccessibilityParameters queryParams = TrRouting::AccessibilityParameters::createAccessibilityParameter(parametersWithValues, scenarios);
-    EXPECT_DOUBLE_EQ(queryParams.getPlace()->latitude, 45.5544);
-    EXPECT_DOUBLE_EQ(queryParams.getPlace()->longitude, -73.5);
+    EXPECT_DOUBLE_EQ(queryParams.getPlace()->getLatitude(), 45.5544);
+    EXPECT_DOUBLE_EQ(queryParams.getPlace()->getLongitude(), -73.5);
     EXPECT_EQ(queryParams.isForwardCalculation(), false);
 
     // Values that should be set to defaults

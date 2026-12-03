@@ -90,8 +90,8 @@ TEST_F(ResultToV2AccessFixtureTest, TestAllNodesForwardV2Access)
     ASSERT_EQ(boardingNode->name, jsonResponse["result"]["nodes"][0]["nodeName"].get<std::string>());
     ASSERT_EQ(boardingNode->code, jsonResponse["result"]["nodes"][0]["nodeCode"].get<std::string>());
     ASSERT_EQ(boardingNodeUuid, jsonResponse["result"]["nodes"][0]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(boardingNode->point.get()->longitude, jsonResponse["result"]["nodes"][0]["nodeCoordinates"][0]);
-    ASSERT_EQ(boardingNode->point.get()->latitude, jsonResponse["result"]["nodes"][0]["nodeCoordinates"][1]);
+    ASSERT_EQ(boardingNode->point.get()->getLongitude(), jsonResponse["result"]["nodes"][0]["nodeCoordinates"][0]);
+    ASSERT_EQ(boardingNode->point.get()->getLatitude(), jsonResponse["result"]["nodes"][0]["nodeCoordinates"][1]);
     ASSERT_EQ(DEFAULT_TIME + node1TravelTime, jsonResponse["result"]["nodes"][0]["nodeTime"]);
     ASSERT_EQ(node1TravelTime, jsonResponse["result"]["nodes"][0]["totalTravelTime"]);
     ASSERT_EQ(node1Transfers, jsonResponse["result"]["nodes"][0]["numberOfTransfers"]);
@@ -100,8 +100,8 @@ TEST_F(ResultToV2AccessFixtureTest, TestAllNodesForwardV2Access)
     ASSERT_EQ(unboardingNode->name, jsonResponse["result"]["nodes"][1]["nodeName"].get<std::string>());
     ASSERT_EQ(unboardingNode->code, jsonResponse["result"]["nodes"][1]["nodeCode"].get<std::string>());
     ASSERT_EQ(unboardingNodeUuid, jsonResponse["result"]["nodes"][1]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(unboardingNode->point.get()->longitude, jsonResponse["result"]["nodes"][1]["nodeCoordinates"][0]);
-    ASSERT_EQ(unboardingNode->point.get()->latitude, jsonResponse["result"]["nodes"][1]["nodeCoordinates"][1]);
+    ASSERT_EQ(unboardingNode->point.get()->getLongitude(), jsonResponse["result"]["nodes"][1]["nodeCoordinates"][0]);
+    ASSERT_EQ(unboardingNode->point.get()->getLatitude(), jsonResponse["result"]["nodes"][1]["nodeCoordinates"][1]);
     ASSERT_EQ(DEFAULT_TIME + node2TravelTime, jsonResponse["result"]["nodes"][1]["nodeTime"]);
     ASSERT_EQ(node2TravelTime, jsonResponse["result"]["nodes"][1]["totalTravelTime"]);
     ASSERT_EQ(node2Transfers, jsonResponse["result"]["nodes"][1]["numberOfTransfers"]);
@@ -159,8 +159,8 @@ TEST_F(ResultToV2AccessFixtureTest, TestAllNodesBackwardV2Access)
     ASSERT_EQ(boardingNode->name, jsonResponse["result"]["nodes"][0]["nodeName"].get<std::string>());
     ASSERT_EQ(boardingNode->code, jsonResponse["result"]["nodes"][0]["nodeCode"].get<std::string>());
     ASSERT_EQ(boardingNodeUuid, jsonResponse["result"]["nodes"][0]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(boardingNode->point.get()->longitude, jsonResponse["result"]["nodes"][0]["nodeCoordinates"][0]);
-    ASSERT_EQ(boardingNode->point.get()->latitude, jsonResponse["result"]["nodes"][0]["nodeCoordinates"][1]);
+    ASSERT_EQ(boardingNode->point.get()->getLongitude(), jsonResponse["result"]["nodes"][0]["nodeCoordinates"][0]);
+    ASSERT_EQ(boardingNode->point.get()->getLatitude(), jsonResponse["result"]["nodes"][0]["nodeCoordinates"][1]);
     ASSERT_EQ(DEFAULT_TIME - node1TravelTime, jsonResponse["result"]["nodes"][0]["nodeTime"]);
     ASSERT_EQ(node1TravelTime, jsonResponse["result"]["nodes"][0]["totalTravelTime"]);
     ASSERT_EQ(node1Transfers, jsonResponse["result"]["nodes"][0]["numberOfTransfers"]);
@@ -169,8 +169,8 @@ TEST_F(ResultToV2AccessFixtureTest, TestAllNodesBackwardV2Access)
     ASSERT_EQ(unboardingNode->name, jsonResponse["result"]["nodes"][1]["nodeName"].get<std::string>());
     ASSERT_EQ(unboardingNode->code, jsonResponse["result"]["nodes"][1]["nodeCode"].get<std::string>());
     ASSERT_EQ(unboardingNodeUuid, jsonResponse["result"]["nodes"][1]["nodeUuid"].get<std::string>());
-    ASSERT_EQ(unboardingNode->point.get()->longitude, jsonResponse["result"]["nodes"][1]["nodeCoordinates"][0]);
-    ASSERT_EQ(unboardingNode->point.get()->latitude, jsonResponse["result"]["nodes"][1]["nodeCoordinates"][1]);
+    ASSERT_EQ(unboardingNode->point.get()->getLongitude(), jsonResponse["result"]["nodes"][1]["nodeCoordinates"][0]);
+    ASSERT_EQ(unboardingNode->point.get()->getLatitude(), jsonResponse["result"]["nodes"][1]["nodeCoordinates"][1]);
     ASSERT_EQ(DEFAULT_TIME - node2TravelTime, jsonResponse["result"]["nodes"][1]["nodeTime"]);
     ASSERT_EQ(node2TravelTime, jsonResponse["result"]["nodes"][1]["totalTravelTime"]);
     ASSERT_EQ(node2Transfers, jsonResponse["result"]["nodes"][1]["numberOfTransfers"]);
@@ -180,8 +180,8 @@ TEST_F(ResultToV2AccessFixtureTest, TestAllNodesBackwardV2Access)
 void ResultToV2AccessFixtureTest::assertQueryConversion(nlohmann::json jsonResponse, bool isForward) {
     TrRouting::Point* place = accessParameters.get()->getPlace();
 
-    ASSERT_EQ(place->latitude, jsonResponse["query"]["place"][1]);
-    ASSERT_EQ(place->longitude, jsonResponse["query"]["place"][0]);
+    ASSERT_EQ(place->getLatitude(), jsonResponse["query"]["place"][1]);
+    ASSERT_EQ(place->getLongitude(), jsonResponse["query"]["place"][0]);
     ASSERT_EQ(accessParameters.get()->getTimeOfTrip(), jsonResponse["query"]["timeOfTrip"]);
     ASSERT_EQ(isForward ? 0 : 1, jsonResponse["query"]["timeType"]);
 }

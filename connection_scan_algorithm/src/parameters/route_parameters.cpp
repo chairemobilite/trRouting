@@ -49,8 +49,8 @@ namespace TrRouting
 
   RouteParameters::RouteParameters(const RouteParameters& routeParams):
     CommonParameters(routeParams),
-    origin(std::make_unique<Point>(routeParams.origin.get()->latitude, routeParams.origin.get()->longitude)),
-    destination(std::make_unique<Point>(routeParams.destination.get()->latitude, routeParams.destination.get()->longitude)),
+    origin(std::make_unique<Point>(routeParams.origin.get()->getLatitude(), routeParams.origin.get()->getLongitude())),
+    destination(std::make_unique<Point>(routeParams.destination.get()->getLatitude(), routeParams.destination.get()->getLongitude())),
     withAlternatives(routeParams.withAlternatives)
   {
   }
@@ -124,8 +124,8 @@ namespace TrRouting
 
     CommonParameters common = CommonParameters::createCommonParameter(parameters, scenarios);
 
-    return RouteParameters(std::make_unique<TrRouting::Point>(origin->latitude, origin->longitude),
-      std::make_unique<TrRouting::Point>(destination->latitude, destination->longitude),
+    return RouteParameters(std::make_unique<TrRouting::Point>(origin->getLatitude(), origin->getLongitude()),
+      std::make_unique<TrRouting::Point>(destination->getLatitude(), destination->getLongitude()),
       alternatives,
       common);
   }

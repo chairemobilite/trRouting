@@ -14,8 +14,8 @@ TEST_P(PointValidCoordinatesTests, ConstructorAcceptsCoordinates)
 {
     auto [latitude, longitude] = GetParam();
     TrRouting::Point point(latitude, longitude);
-    EXPECT_EQ(latitude, point.latitude);
-    EXPECT_EQ(longitude, point.longitude);
+    EXPECT_EQ(latitude, point.getLatitude());
+    EXPECT_EQ(longitude, point.getLongitude());
 }
 
 INSTANTIATE_TEST_SUITE_P(Coordinates, PointValidCoordinatesTests, ::testing::Values(

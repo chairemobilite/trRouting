@@ -11,7 +11,7 @@ namespace TrRouting
 
   std::array<double, 2> pointToAccessibilityJson(const Point& point)
   {
-    return { point.longitude, point.latitude };
+    return { point.getLongitude(), point.getLatitude() };
   }
 
   nlohmann::json parametersToAccessibilityQueryResponse(AccessibilityParameters& params)
@@ -58,7 +58,7 @@ namespace TrRouting
     nodeResult["nodeCode"] = node.node.code;
     nodeResult["nodeUuid"] = boost::uuids::to_string(node.node.uuid);
     nodeResult["nodeTime"] = isForward ? node.arrivalTime : node.arrivalTime - node.totalTravelTime;
-    nodeResult["nodeCoordinates"] = { node.node.point->longitude, node.node.point->latitude };
+    nodeResult["nodeCoordinates"] = { node.node.point->getLongitude(), node.node.point->getLatitude() };
     nodeResult["totalTravelTime"] = node.totalTravelTime;
     nodeResult["numberOfTransfers"] = node.numberOfTransfers;
     return nodeResult;
